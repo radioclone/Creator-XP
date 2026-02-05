@@ -1,91 +1,63 @@
 
-# 🎓 Technical Architecture & Concept Design
+# Technical Documentation: Bitcoin Builder Experience
 
-This document provides a deep dive into how **CREATOR XP** functions under the hood.
+## 🎓 Chapter 1 — Project Overview
+**Focus:** Engaging / Intuitive Learning Experience for Builders Exploring the Bitcoin Economy.
 
----
-
-## 🏗️ 1. The Narrative Engine (Concept Architecture)
-
-The app operates on a **State-Driven Segment Model**. Unlike traditional linear courses, this project treats education as a graph of "Segments."
-
-### Architecture Diagram
-`User Interaction` -> `StateManager` -> `SegmentRouter` -> `UI/Audio Update`
-
-- **StateManager**: Tracks the "Source of Truth." It records user pace, math comfort, and completed modules.
-- **SegmentRouter**: Acts as the brain of the flow. It evaluates **Conditions** (e.g., *if user is NEWBIE and interest is DEFI, then play FOUNDATIONS_DEFI_SCENE*).
-- **SegmentMetadata**: The data structure that defines a scene. It includes visual assets, audio tracks, and "Decision Windows."
+This application is designed to onboard builders by providing a spatial and interactive context. By moving away from static text and toward an active participation model, we lower the barrier for both technical and non-technical creators to understand how Stacks extends Bitcoin.
 
 ---
 
-## 🤖 2. Gemini AI Integration (The Tutor)
+## 🎓 Chapter 2 — Proof of Concept
+This milestone demonstrates an **approach to onboarding** introduced through a spatial environment.
+- **Not a final product.**
+- **Not a protocol.**
+- **A proof of concept for interactive learning.**
 
-The AI Tutor is not just a chatbot; it is a **Contextually Aware Mentor**.
-
-### How it works:
-1. **Context Harvesting**: When you ask a question, the app gathers:
-   - Your `UserProfile` (Experience, Math Level).
-   - Your `CurrentContext` (The scene you are currently watching).
-   - Your `TerminalHistory` (The last 5 commands typed in the Dojo).
-2. **Dynamic Prompting**: This data is injected into a specialized System Instruction.
-3. **Adaptive Explanation**:
-   - **Math Avoidance**: If the profile says `NOT_GOOD` at math, Gemini is instructed to use physical analogies (e.g., "Think of a smart contract like a vending machine") instead of formal proofs.
-   - **Grounding**: Uses `googleSearch` grounding to fetch the latest docs from `docs.stacks.co`.
-
-### Model Selection:
-- **Flash (gemini-3-flash-preview)**: Used for rapid profiling and standard Q&A to keep latency low.
-- **Pro (gemini-3-pro-preview)**: Used when `Thinking` or `Search` mode is enabled for complex logic debugging.
+The goal is to test how guided simulations improve information retention and user confidence compared to traditional documentation.
 
 ---
 
-## 💻 3. The Terminal Dojo (Simulated Learning)
+## 🎓 Chapter 3 — Target Audience
+The experience is calibrated for two core groups:
 
-The Dojo uses a mock-shell approach. This allows students to build "muscle memory" for CLI commands without needing a full local environment setup.
+### 1. Creators
+- **Low friction entry:** Immediate immersion without setup barriers.
+- **Visual / interactive context:** Abstract blockchain concepts explained through intuitive interfaces.
+- **Learn by doing:** Concept mastery through guided choices.
 
-### Data Structure: `DojoLesson`
-Each lesson consists of `DrillSteps`.
-- `validation_cmd`: The exact string required to progress.
-- `success_msg`: The simulated terminal output.
-- `trivia`: Tidbits of Stacks knowledge shown after completion.
-
----
-
-## 📊 4. Data Models
-
-### UserState
-```typescript
-{
-  profile: {
-    track: 'CLARITY_ENGINEER',
-    level: 'DEV',
-    math: 'NOT_GOOD',
-    interests: ['DEFI']
-  },
-  progress: {
-    current_segment: 'coding_workspace',
-    segments_completed: ['welcome']
-  }
-}
-```
-
-### SegmentMetadata
-```typescript
-{
-  segment_id: "welcome",
-  type: "choice",
-  audio: { music: "lofi_bitcoin.mp3" },
-  decision_window: {
-    prompt: "Choose your path:",
-    choices: [...]
-  }
-}
-```
+### 2. Developers
+- **Structured learning:** Logical progression through technical stacks.
+- **CLI concepts:** Introduced gently in a safe, simulated environment.
+- **Path toward real tooling:** Prepares users for the transition to `clarinet` and local development.
 
 ---
 
-## 🤝 5. Contributing
-We welcome contributions to the `segmentMap.ts` to add more narrative branches or to the `TerminalDojo.tsx` for more advanced Clarinet drills.
+## 🎓 Chapter 4 — Reducing Early Friction
+This experience avoids early tooling setup barriers. By introducing CLI skills in a **simulated terminal** (The Dojo) before requiring local configuration, users gain immediate success. 
+
+This follows the same practical learning principles as **freeCodeCamp** and **Codecademy**: providing a sandbox environment where learners can fail safely and learn quickly.
 
 ---
 
-*For official documentation on Stacks, visit [docs.stacks.co](https://docs.stacks.co).*
+## 🎓 Chapter 5 — How the Learning Flow Works
+The experience is driven by three modular components that ensure progression is adaptive and contextual:
+
+1. **StateManager:** Tracks user progress, technical profile, and interaction history.
+2. **SegmentRouter:** Evaluates the user's state to decide which educational module or "scene" comes next.
+3. **SegmentMetadata:** Defines the contents of each scene, including visual assets, audio cues, and decision points.
+
+---
+
+## 🎓 Chapter 6 — Interaction Hotspots
+Key interactive areas that define the proof of concept:
+
+- **Guided Choices:** Branching paths that allow users to choose their learning focus.
+- **Simulated Terminal Interaction:** Hands-on command execution to build muscle memory.
+- **Progress Prompts:** Checkpoints that validate understanding before moving forward.
+- **Access-controlled Transitions:** Controlled gates between foundational theory and technical implementation.
+
+These hotspots define where future onchain logic or verifiable credentials could attach once the educational value is validated.
+
+---
+*Project focused on improving the onboarding experience for the Bitcoin economy.*

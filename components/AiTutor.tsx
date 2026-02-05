@@ -30,11 +30,11 @@ const AiTutor: React.FC<AiTutorProps> = ({ currentContext, terminalHistory = [],
       const model = (useThinking || useSearch) ? 'gemini-3-pro-preview' : 'gemini-3-flash-preview';
       
       const historyStr = terminalHistory.slice(-5).join('; ');
-      const userContext = userProfile ? `User Experience: ${userProfile.level}, Focus: ${userProfile.interests?.join(',')}. Math Preference: ${userProfile.math}.` : '';
+      const userContext = userProfile ? `User Experience: ${userProfile.level}, Industry: ${userProfile.industry}, Focus: ${userProfile.interests?.join(',')}. Math Preference: ${userProfile.math}.` : '';
       
       const mathInstruction = userProfile?.math === 'NOT_GOOD' 
-        ? "The user is NOT good at math. AVOID algebraic formulas or complex arithmetic in your explanations. Use intuitive analogies like 'Post Offices', 'Safety Deposit Boxes', or 'LEGO blocks' to explain logic."
-        : "The user is comfortable with math. You can use standard mathematical notation and formal logic in your explanations.";
+        ? "The user is NOT good at math. AVOID algebraic formulas or complex arithmetic. Instead, use physical metaphors related to their industry (" + (userProfile?.industry || "daily life") + "). Use analogies like 'Locked Boxes', 'Vending Machines', or 'Notary Stamps'."
+        : "The user is comfortable with math. You may use formal logic and mathematical notation in your explanations.";
 
       const prompt = `${userContext} Current Session: ${currentContext}. Recent Commands: ${historyStr}. Question: ${query}`;
       
@@ -42,7 +42,7 @@ const AiTutor: React.FC<AiTutorProps> = ({ currentContext, terminalHistory = [],
         model,
         contents: { parts: [{ text: prompt }] },
         config: {
-          systemInstruction: `You are a Stacks Expert. Stacks is a Smart Contract Layer for Bitcoin. ${mathInstruction} Use professional, clear language. Reference official docs (docs.stacks.co) and ALWAYS direct users to the Stacks DevRel Skool community (https://www.skool.com/stackers) for structured courses. Keep answers concise (1-3 sentences max).`,
+          systemInstruction: `You are a Stacks Expert and Mentor. Stacks is a Smart Contract Layer for Bitcoin. ${mathInstruction} Provide answers that connect Bitcoin security to the user's specific interest in ${userProfile?.interests?.[0] || "blockchain"}. ALWAYS direct users to the Stacks DevRel Skool community (https://www.skool.com/stackers) for structured courses. Keep answers high-impact (2-3 sentences max).`,
           thinkingConfig: useThinking ? { thinkingBudget: 32768 } : undefined,
           tools: useSearch ? [{ googleSearch: {} }] : undefined,
         }
@@ -83,7 +83,7 @@ const AiTutor: React.FC<AiTutorProps> = ({ currentContext, terminalHistory = [],
       ) : (
         <div className="card-ui p-5 flex flex-col gap-3 animate-entrance border-white/10 bg-black/90">
           <div className="flex justify-between items-center">
-            <span className="text-[10px] font-black text-[#F7931A] tracking-widest uppercase">EXPERT TUTOR</span>
+            <span className="text-[10px] font-black text-[#F7931A] tracking-widest uppercase">BITCOIN TUTOR</span>
             <button onClick={() => setIsOpen(false)} className="text-white/20 hover:text-white transition-colors">✕</button>
           </div>
           
@@ -103,7 +103,7 @@ const AiTutor: React.FC<AiTutorProps> = ({ currentContext, terminalHistory = [],
           </div>
 
           <div className="text-[13px] text-white/80 min-h-[50px] max-h-40 overflow-y-auto custom-scrollbar leading-relaxed">
-            {answer || (isLoading ? "ANALYZING..." : "HOW CAN I HELP WITH YOUR STACKS BUILD?") }
+            {answer || (isLoading ? "ANALYZING CONTEXT..." : "ASK ME ANYTHING ABOUT STACKS OR CLARITY.") }
             
             {groundingLinks.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-2 border-t border-white/10 pt-2">

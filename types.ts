@@ -15,8 +15,8 @@ export interface Condition {
 export interface Choice {
   id: string;
   text: string;
-  description?: string; // Added for more intuitive UI
-  icon?: string;        // Added for visual clarity
+  description?: string;
+  icon?: string;
   next_segment: string;
   updates_state?: Record<string, any>;
 }
@@ -67,6 +67,7 @@ export interface UserProfile {
   math: string | null;
   interests: string[];
   background: string | null;
+  industry: string | null;
   track?: Specialization | null;
 }
 

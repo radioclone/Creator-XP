@@ -1,7 +1,7 @@
 
 import { UserState, WaitConfig } from './types';
 
-export const APP_NAME = "Programming on Bitcoin w/ Stacks";
+export const APP_NAME = "Bitcoin Builder Experience";
 export const VERSION = "1.0.0";
 
 export const INITIAL_STATE: UserState = {
@@ -13,6 +13,7 @@ export const INITIAL_STATE: UserState = {
     math: null,
     interests: [],
     background: null,
+    industry: null,
     track: null
   },
   progress: {

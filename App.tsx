@@ -90,7 +90,7 @@ const App: React.FC = () => {
   }, [currentSegment, playSegment, triggerWait]);
 
   const completeSetup = async (profile: Record<string, string>) => {
-    setWaitState({ ...WAIT_STATES['boot'], text: 'CUSTOMIZING CURRICULUM...' });
+    setWaitState({ ...WAIT_STATES['boot'], text: 'CALIBRATING YOUR BITCOIN PATHWAY...' });
     
     let track: Specialization = 'APPLICATION_BUILDER';
     try {
@@ -108,6 +108,7 @@ const App: React.FC = () => {
       stateManager.current.applyUpdates({
         'profile.track': track,
         'profile.level': profile.background,
+        'profile.industry': profile.industry,
         'profile.style': profile.skill === 'TECHNICAL' ? 'hands_on' : 'reading',
         'profile.math': profile.math,
         'profile.interests': [profile.interest]
@@ -150,48 +151,57 @@ const App: React.FC = () => {
   const SETUP_FLOW = [
     { 
       id: 'background', 
-      prompt: 'YOUR EXPERIENCE?', 
+      prompt: 'CURRENT STATUS?', 
       choices: [
         {id: 'NEWBIE', text: 'TOTAL NEWBIE', next_segment: ''}, 
-        {id: 'DEV', text: 'SOFTWARE DEV', next_segment: ''}, 
+        {id: 'DEV', text: 'WEB2 DEVELOPER', next_segment: ''}, 
         {id: 'PRO', text: 'BLOCKCHAIN PRO', next_segment: ''}
       ] 
+    },
+    {
+      id: 'industry',
+      prompt: 'YOUR SECTOR?',
+      choices: [
+        {id: 'FINTECH', text: 'FINANCE / TRADING', next_segment: ''},
+        {id: 'CREATIVE', text: 'ART / GAMING / NFTS', next_segment: ''},
+        {id: 'GOV', text: 'DAO / GOVERNANCE', next_segment: ''},
+        {id: 'OTHER', text: 'JUST EXPLORING', next_segment: ''}
+      ]
     },
     {
       id: 'math',
       prompt: 'MATH COMFORT?',
       choices: [
-        {id: 'LOVE', text: 'EXPERT (I LOVE MATH)', next_segment: ''},
-        {id: 'OKAY', text: 'COMFORTABLE (I CAN DO LOGIC)', next_segment: ''},
-        {id: 'NOT_GOOD', text: 'NOT A MATH PERSON (KEEP IT SIMPLE)', next_segment: ''}
+        {id: 'LOVE', text: 'I LOVE MATH (EXPERT)', next_segment: ''},
+        {id: 'OKAY', text: 'I CAN DO LOGIC (MID)', next_segment: ''},
+        {id: 'NOT_GOOD', text: 'NO MATH PLEASE (SIMPLIFY)', next_segment: ''}
       ]
     },
     {
       id: 'interest',
-      prompt: 'PRIMARY INTEREST?',
+      prompt: 'PRIMARY FOCUS?',
       choices: [
-        {id: 'DEFI', text: 'BITCOIN DEFI & STAKING', next_segment: ''},
-        {id: 'NFTS', text: 'ART, NFTS & ORDINALS', next_segment: ''},
-        {id: 'GAMING', text: 'BITCOIN GAMING (P2E)', next_segment: ''},
-        {id: 'SOCIAL', text: 'SOCIAL APPS & DAOS', next_segment: ''},
-        {id: 'INFRA', text: 'PROTOCOL INFRASTRUCTURE', next_segment: ''}
+        {id: 'STAKING', text: 'STAKING & POX', next_segment: ''},
+        {id: 'ORDINALS', text: 'ORDINALS & ASSETS', next_segment: ''},
+        {id: 'APPS', text: 'BITCOIN-NATIVE APPS', next_segment: ''},
+        {id: 'INFRA', text: 'CORE PROTOCOLS', next_segment: ''}
       ]
     },
     { 
       id: 'skill', 
-      prompt: 'LEARNING STYLE?', 
+      prompt: 'STUDY METHOD?', 
       choices: [
-        {id: 'TECHNICAL', text: 'DOING (HANDS-ON CODE)', next_segment: ''}, 
-        {id: 'VISUAL', text: 'SEEING (VIDEOS/DOCS)', next_segment: ''}
+        {id: 'TECHNICAL', text: 'HANDS-ON DOJO', next_segment: ''}, 
+        {id: 'VISUAL', text: 'THEORY & VIDEO', next_segment: ''}
       ] 
     },
     { 
       id: 'goal', 
-      prompt: 'MISSION OBJECTIVE?', 
+      prompt: 'FINAL TARGET?', 
       choices: [
-        {id: 'CONCEPT', text: 'MASTER THE CONCEPTS', next_segment: ''}, 
-        {id: 'DAPPS', text: 'LAUNCH A BITCOIN APP', next_segment: ''}, 
-        {id: 'LOGIC', text: 'WRITE SMART CONTRACTS', next_segment: ''}
+        {id: 'CONCEPT', text: 'GAIN KNOWLEDGE', next_segment: ''}, 
+        {id: 'DAPPS', text: 'DEPLOY A DAPP', next_segment: ''}, 
+        {id: 'LOGIC', text: 'SECURE CONTRACTS', next_segment: ''}
       ] 
     }
   ];
@@ -227,7 +237,7 @@ const App: React.FC = () => {
         <ChoiceInterface 
           prompt={SETUP_FLOW[setupStep].prompt} 
           choices={SETUP_FLOW[setupStep].choices as Choice[]} 
-          timeoutMs={15000} 
+          timeoutMs={20000} 
           onSelect={(val) => handleSetupChoice(SETUP_FLOW[setupStep].id, val)} 
         />
       ) : !hasStarted ? (
@@ -250,14 +260,14 @@ const App: React.FC = () => {
               onClick={() => { audioController.current.playSFX('click'); audioController.current.ensureContext(); setSetupStep(0); }} 
               className="pill-button-large group relative"
             >
-              <span className="relative z-10">START LEARNING</span>
+              <span className="relative z-10">START CALIBRATION</span>
               <div className="absolute inset-0 bg-white/20 scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
             </button>
             <button 
               onClick={() => { audioController.current.playSFX('click'); audioController.current.ensureContext(); setShowResources(true); }} 
               className="pill-button-large pill-button-outline"
             >
-              RESOURCE HUB
+              BROWSE HUB
             </button>
           </div>
           
