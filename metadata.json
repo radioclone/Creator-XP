@@ -1,6 +1,6 @@
 {
-  "name": "CREATOR XP",
-  "description": "High-fidelity educational experience for building on Bitcoin with Stacks.",
+  "name": "Programming on Bitcoin",
+  "description": "Engaging learning for builders exploring the Bitcoin economy with Stacks.",
   "requestFramePermissions": [
     "microphone"
   ]

@@ -1,7 +1,7 @@
 
 import { UserState, WaitConfig } from './types';
 
-export const APP_NAME = "Bitcoin Builder Experience";
+export const APP_NAME = "PROGRAMMING ON BITCOIN";
 export const VERSION = "1.0.0";
 
 export const INITIAL_STATE: UserState = {

@@ -56,12 +56,12 @@ const App: React.FC = () => {
     const meta = segmentRouter.current.getSegmentMetadata(segmentId);
     
     if (segmentId === 'resource_hub') {
-      triggerWait('sync', 'SYNCING DATA', () => setShowResources(true));
+      triggerWait('sync', 'SYNCING RESOURCES', () => setShowResources(true));
       return;
     }
     
     if (meta.type === 'dojo') {
-      triggerWait('sync', 'INIT WORKSPACE', () => setShowWorkspace(true));
+      triggerWait('sync', 'INIT SANDBOX', () => setShowWorkspace(true));
       return;
     }
 
@@ -83,14 +83,14 @@ const App: React.FC = () => {
     if (!currentSegment) return;
     audioController.current.playSFX('click');
     setIsDecisionActive(false);
-    triggerWait('broadcast', 'CALIBRATING', () => {
+    triggerWait('broadcast', 'PREPARING NEXT STEP', () => {
       const nextId = segmentRouter.current.getNextSegment(currentSegment.segment_id, choiceId);
       playSegment(nextId);
     });
   }, [currentSegment, playSegment, triggerWait]);
 
   const completeSetup = async (profile: Record<string, string>) => {
-    setWaitState({ ...WAIT_STATES['boot'], text: 'CALIBRATING YOUR BITCOIN PATHWAY...' });
+    setWaitState({ ...WAIT_STATES['boot'], text: 'PREPARING EXPERIENCE...' });
     
     let track: Specialization = 'APPLICATION_BUILDER';
     try {
@@ -121,7 +121,7 @@ const App: React.FC = () => {
       if (profile.background === 'NEWBIE') {
         playSegment('foundations_intro');
       } else if (profile.skill === 'VISUAL') {
-        triggerWait('sync', 'LOADING RESOURCES', () => setShowResources(true));
+        triggerWait('sync', 'LOADING HUB', () => setShowResources(true));
       } else {
         playSegment('welcome');
       }
@@ -151,7 +151,7 @@ const App: React.FC = () => {
   const SETUP_FLOW = [
     { 
       id: 'background', 
-      prompt: 'CURRENT STATUS?', 
+      prompt: 'EXPERIENCE?', 
       choices: [
         {id: 'NEWBIE', text: 'TOTAL NEWBIE', next_segment: ''}, 
         {id: 'DEV', text: 'WEB2 DEVELOPER', next_segment: ''}, 
@@ -160,7 +160,7 @@ const App: React.FC = () => {
     },
     {
       id: 'industry',
-      prompt: 'YOUR SECTOR?',
+      prompt: 'SECTOR?',
       choices: [
         {id: 'FINTECH', text: 'FINANCE / TRADING', next_segment: ''},
         {id: 'CREATIVE', text: 'ART / GAMING / NFTS', next_segment: ''},
@@ -172,9 +172,9 @@ const App: React.FC = () => {
       id: 'math',
       prompt: 'MATH COMFORT?',
       choices: [
-        {id: 'LOVE', text: 'I LOVE MATH (EXPERT)', next_segment: ''},
-        {id: 'OKAY', text: 'I CAN DO LOGIC (MID)', next_segment: ''},
-        {id: 'NOT_GOOD', text: 'NO MATH PLEASE (SIMPLIFY)', next_segment: ''}
+        {id: 'LOVE', text: 'I LOVE MATH', next_segment: ''},
+        {id: 'OKAY', text: 'I DO LOGIC', next_segment: ''},
+        {id: 'NOT_GOOD', text: 'NO MATH PLEASE', next_segment: ''}
       ]
     },
     {
@@ -189,19 +189,19 @@ const App: React.FC = () => {
     },
     { 
       id: 'skill', 
-      prompt: 'STUDY METHOD?', 
+      prompt: 'STYLE?', 
       choices: [
-        {id: 'TECHNICAL', text: 'HANDS-ON DOJO', next_segment: ''}, 
-        {id: 'VISUAL', text: 'THEORY & VIDEO', next_segment: ''}
+        {id: 'TECHNICAL', text: 'HANDS-ON', next_segment: ''}, 
+        {id: 'VISUAL', text: 'VISUAL', next_segment: ''}
       ] 
     },
     { 
       id: 'goal', 
-      prompt: 'FINAL TARGET?', 
+      prompt: 'TARGET?', 
       choices: [
-        {id: 'CONCEPT', text: 'GAIN KNOWLEDGE', next_segment: ''}, 
-        {id: 'DAPPS', text: 'DEPLOY A DAPP', next_segment: ''}, 
-        {id: 'LOGIC', text: 'SECURE CONTRACTS', next_segment: ''}
+        {id: 'CONCEPT', text: 'KNOWLEDGE', next_segment: ''}, 
+        {id: 'DAPPS', text: 'DAPPS', next_segment: ''}, 
+        {id: 'LOGIC', text: 'LOGIC', next_segment: ''}
       ] 
     }
   ];
@@ -228,7 +228,7 @@ const App: React.FC = () => {
       ) : showWorkspace ? (
         <TerminalDojo 
           playSFX={(t) => audioController.current.playSFX(t)} 
-          onComplete={() => triggerWait('broadcast', 'CALIBRATION COMPLETE', () => { setShowWorkspace(false); playSegment('resource_hub'); })} 
+          onComplete={() => triggerWait('broadcast', 'DONE', () => { setShowWorkspace(false); playSegment('resource_hub'); })} 
           onHistoryChange={setTerminalHistory} 
           onQuit={resetToHome} 
           userProfile={stateManager.current.getState().profile} 
@@ -252,7 +252,7 @@ const App: React.FC = () => {
           
           <div className="max-w-5xl mb-16">
             <h1 className="text-6xl md:text-8xl font-[900] mb-4 tracking-tighter uppercase leading-none">{APP_NAME}</h1>
-            <p className="text-white/40 text-lg md:text-2xl font-mono uppercase tracking-[0.4em] font-bold">SMART CONTRACT LAYER // BITCOIN L2</p>
+            <p className="text-white/40 text-lg md:text-xl font-mono uppercase tracking-[0.4em] font-bold">FOR CREATIVE BUILDERS // STACKS</p>
           </div>
           
           <div className="flex flex-col md:flex-row gap-8">
@@ -260,14 +260,14 @@ const App: React.FC = () => {
               onClick={() => { audioController.current.playSFX('click'); audioController.current.ensureContext(); setSetupStep(0); }} 
               className="pill-button-large group relative"
             >
-              <span className="relative z-10">START CALIBRATION</span>
+              <span className="relative z-10">START</span>
               <div className="absolute inset-0 bg-white/20 scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
             </button>
             <button 
               onClick={() => { audioController.current.playSFX('click'); audioController.current.ensureContext(); setShowResources(true); }} 
               className="pill-button-large pill-button-outline"
             >
-              BROWSE HUB
+              LEARN
             </button>
           </div>
           
@@ -294,7 +294,7 @@ const App: React.FC = () => {
             <div className="card-ui p-6 px-8 border-white/10 bg-black/60 backdrop-blur-3xl shadow-2xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#F7931A] animate-pulse shadow-[0_0_10px_rgba(247,147,26,0.8)]"></div>
-                <span className="text-[11px] font-black text-[#F7931A] uppercase tracking-widest">ACTIVE MODULE</span>
+                <span className="text-[11px] font-black text-[#F7931A] uppercase tracking-widest">ACTIVE</span>
               </div>
               <div className="text-2xl font-black uppercase tracking-tight leading-none">{currentSegment?.location || 'Introduction'}</div>
             </div>
@@ -312,7 +312,7 @@ const App: React.FC = () => {
             onClick={resetToHome} 
             className="fixed bottom-12 right-12 pill-button-large pill-button-outline !px-12 !py-4 !text-[13px] !font-black"
           >
-            END SESSION
+            QUIT
           </button>
         </div>
       )}

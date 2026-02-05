@@ -5,19 +5,18 @@ import { INITIAL_STATE } from '../constants';
 export class StateManager {
   private state: UserState;
   private readonly HISTORY_LIMIT = 3;
-  private readonly THRESHOLD_FAST = 3500; // Under 3.5s is considered fast
-  private readonly THRESHOLD_PATIENT = 7000; // Over 7s is considered patient
+  private readonly THRESHOLD_FAST = 3500;
+  private readonly THRESHOLD_PATIENT = 7000;
 
   constructor() {
     this.state = this.loadState();
   }
 
   private loadState(): UserState {
-    const saved = localStorage.getItem('sonic_paths_state');
+    const saved = localStorage.getItem('stacks_onboarding_state');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        // Migration: Ensure interaction_history exists
         if (!parsed.session.interaction_history) {
           parsed.session.interaction_history = [];
         }
@@ -30,7 +29,7 @@ export class StateManager {
   }
 
   private saveState() {
-    localStorage.setItem('sonic_paths_state', JSON.stringify(this.state));
+    localStorage.setItem('stacks_onboarding_state', JSON.stringify(this.state));
   }
 
   public getState(): UserState {
@@ -68,7 +67,6 @@ export class StateManager {
       }
 
       if (newPace !== this.state.profile.pace) {
-        console.log(`Pace analysis: Adjusting user pace to ${newPace} (Avg speed: ${Math.round(average)}ms)`);
         this.updateState('profile.pace', newPace);
       }
     }
