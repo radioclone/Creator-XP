@@ -1,0 +1,7 @@
+{
+  "name": "CREATOR XP",
+  "description": "High-fidelity educational experience for building on Bitcoin with Stacks.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
